@@ -1,0 +1,161 @@
+{
+  "menu_name": "CAB Kiosk",
+  "categories": [
+    {
+      "name": "Breakfast Sandwiches",
+      "items": [
+        { "name": "Loaded Breakfast Sandwich", "product_id": "32132", "price": 3.99 },
+        { "name": "Ultimate Breakfast Sandwich", "product_id": "32137", "price": 3.99 }
+      ]
+    },
+    {
+      "name": "Soups and Salads",
+      "items": [
+        { "name": "Greek Salad", "product_id": "33315", "price": 11.99, "default_toppings": ["Lettuce", "Tomato", "Onion", "Black Olives"] },
+        { "name": "Caesar Salad", "product_id": "33314", "price": 12.99 },
+        { "name": "Broccoli Cheese Soup", "product_id": "33303", "price": 1.60 },
+        { "name": "Clam Chowder", "product_id": "33304", "price": 1.60 }
+      ]
+    },
+    {
+      "name": "Burgers and Wraps",
+      "items": [
+        {
+          "name": "Cheeseburger",
+          "product_id": "66110",
+          "price": 2.40,
+          "default_modifiers": ["Ketchup", "Mustard", "Pickles"],
+          "available_veggies": ["Lettuce", "Tomato", "Onion", "Mushrooms", "Banana Peppers", "Black Olives"],
+          "available_sauces": ["Mayo", "Special Sauce", "BBQ Sauce", "Steak Sauce", "Buffalo Sauce", "Chipotle Sauce"]
+        },
+        {
+          "name": "Spicy Chicken Sandwich",
+          "product_id": "2415",
+          "price": 2.40,
+          "default_modifiers": ["Ketchup", "Mustard", "Pickles"],
+          "available_veggies": ["Lettuce", "Tomato", "Onion", "Mushrooms", "Banana Peppers", "Black Olives"],
+          "available_sauces": ["Mayo", "Special Sauce", "BBQ Sauce", "Steak Sauce", "Buffalo Sauce", "Chipotle Sauce"]
+        },
+        {
+          "name": "Super Deluxe Big Boy",
+          "product_id": "25013",
+          "price": 4.89,
+          "default_modifiers": ["Tomato", "Lettuce", "Onion", "Pickles"],
+          "available_veggies": ["Mushrooms", "Banana Peppers", "Black Olives"],
+          "available_sauces": ["Ketchup", "Mustard", "Mayo", "Special Sauce", "BBQ Sauce", "Steak Sauce", "Buffalo Sauce", "Chipotle Sauce"]
+        },
+        {
+          "name": "Memphis Wrap",
+          "product_id": "44430",
+          "price": 12.99,
+          "default_modifiers": ["Lettuce", "Tomato", "Onion", "Special Sauce"],
+          "available_veggies": ["Pickles", "Mushrooms", "Banana Peppers", "Black Olives"],
+          "available_sauces": ["Ketchup", "Mustard", "Mayo", "BBQ Sauce", "Steak Sauce", "Buffalo Sauce", "Chipotle Sauce"]
+        }
+      ],
+      "modifier_options": ["Add", "No", "Extra", "Light", "Side of"]
+    },
+    {
+      "name": "Fried Chicken",
+      "items": [
+        { "name": "2pc Chicken", "product_id": "33008", "price": 3.80 },
+        { "name": "2pc Chicken Combo", "product_id": "33009", "price": 6.89 },
+        { "name": "5 Piece Tenders", "product_id": "66115", "price": 5.79 },
+        { "name": "Tenders Combo", "product_id": "33002", "price": 5.79 },
+        { "name": "Classic Popcorn Chicken", "product_id": "33003", "price": 3.99 },
+        { "name": "Popcorn Chicken Box", "product_id": "33004", "price": 5.99 }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        { "name": "Tater Tots", "product_id": "2003", "price": 2.99 },
+        { "name": "Cheese Fries", "product_id": "47230", "price": 0.40 },
+        { "name": "4pc Mozzarella Sticks", "product_id": "45020", "price": 2.60 },
+        { "name": "Onion Rings", "product_id": "2002", "price": 1.00 }
+      ]
+    },
+    {
+      "name": "Sweet Treats",
+      "items": [
+        { "name": "Apple Pie", "product_id": "60110", "price": 3.50 },
+        { "name": "Vanilla Shake", "product_id": "4479", "price": 4.97 },
+        { "name": "Red Velvet Concrete", "product_id": "4486", "price": 3.27 },
+        { "name": "Oreo Shake", "product_id": "4483", "price": 4.97 }
+      ]
+    },
+    {
+      "name": "Coffees and Teas",
+      "items": [
+        { "name": "Medium Hot Coffee", "product_id": "3119", "price": 1.89 },
+        { "name": "Hot Tea", "product_id": "96342", "price": 2.99 },
+        { "name": "Cold Brew", "product_id": "85223", "price": 7.75 },
+        { "name": "Latte", "product_id": "92104", "price": 3.49 },
+        { "name": "Chai Tea Latte", "product_id": "96341", "price": 2.99 },
+        { "name": "Hot Chocolate", "product_id": "96340", "price": 2.99 },
+        { "name": "Irish Coffee", "product_id": "96325", "price": 4.49 },
+        { "name": "Cappuccino", "product_id": "96335", "price": 2.99 },
+        { "name": "Mocha", "product_id": "92100", "price": 3.49 },
+        { "name": "Strawberry Green Tea Fresher", "product_id": "85241", "price": 1.99 }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "name": "Coca-Cola",
+          "sizes": [
+            { "size": "SM", "product_id": "24004", "price": 1.00 },
+            { "size": "MD", "product_id": "24001", "price": 1.50 },
+            { "size": "LG", "product_id": "24005", "price": 2.00 }
+          ]
+        },
+        {
+          "name": "Diet Coke",
+          "sizes": [
+            { "size": "SM", "product_id": "24010", "price": 1.50 },
+            { "size": "MD", "product_id": "24007", "price": 1.50 },
+            { "size": "LG", "product_id": "24011", "price": 1.50 }
+          ]
+        },
+        {
+          "name": "Sprite",
+          "sizes": [
+            { "size": "SM", "product_id": "24016", "price": 1.50 },
+            { "size": "MD", "product_id": "24013", "price": 1.50 },
+            { "size": "LG", "product_id": "24017", "price": 1.50 }
+          ]
+        },
+        {
+          "name": "Dr. Pepper",
+          "sizes": [
+            { "size": "SM", "product_id": "24022", "price": 1.00 },
+            { "size": "MD", "product_id": "24019", "price": 1.50 },
+            { "size": "LG", "product_id": "24023", "price": 2.00 }
+          ]
+        },
+        {
+          "name": "Surge",
+          "sizes": [
+            { "size": "SM", "product_id": "24028", "price": 1.00 },
+            { "size": "MD", "product_id": "24025", "price": 1.50 },
+            { "size": "LG", "product_id": "24029", "price": 2.00 }
+          ]
+        },
+        {
+          "name": "Root Beer",
+          "sizes": [
+            { "size": "SM", "product_id": "24034", "price": 1.00 },
+            { "size": "MD", "product_id": "24031", "price": 1.50 },
+            { "size": "LG", "product_id": "24035", "price": 2.00 }
+          ]
+        }
+      ]
+    }
+  ],
+  "all_modifiers": {
+    "veggies": ["Lettuce", "Tomato", "Onion", "Pickles", "Mushrooms", "Banana Peppers", "Black Olives"],
+    "sauces": ["Ketchup", "Mustard", "Mayo", "Special Sauce", "BBQ Sauce", "Steak Sauce", "Buffalo Sauce", "Chipotle Sauce"],
+    "modifier_actions": ["Add", "No", "Extra", "Light", "Side of"]
+  }
+}

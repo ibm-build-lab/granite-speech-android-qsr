@@ -1,0 +1,3 @@
+# Place your GGUF model file here
+# Download from: https://huggingface.co/ibm-granite/granite-4.0-micro-GGUF
+# Expected filename: granite-4.0-micro-Q4_K_M.gguf

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAB Kiosk Menu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ff6b6b;
+        }
+        .category {
+            margin-bottom: 40px;
+        }
+        .category-title {
+            font-size: 1.5rem;
+            color: #4ecdc4;
+            border-bottom: 2px solid #4ecdc4;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            background: #2a2a4a;
+        }
+        .menu-item-info {
+            padding: 15px;
+        }
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .menu-item-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .menu-item-price {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        .modifier-section-title {
+            font-size: 0.75rem;
+            color: #4ecdc4;
+            font-weight: 600;
+            margin-top: 10px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .modifier-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .modifier-chip {
+            background: rgba(255,255,255,0.1);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            color: #ccc;
+        }
+        .modifier-chip.default {
+            background: rgba(78, 205, 196, 0.2);
+            color: #4ecdc4;
+        }
+        .modifier-chip .price {
+            color: #ff6b6b;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+        .modifier-chip.adjustable {
+            background: rgba(255, 215, 0, 0.25);
+            color: #ffd700;
+        }
+        .legend {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-chip {
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+        }
+        .legend-chip.adjustable {
+            background: rgba(255, 215, 0, 0.25);
+        }
+        .legend-chip.default-legend {
+            background: rgba(78, 205, 196, 0.2);
+        }
+        .drinks-grid {
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        }
+        .drinks-grid .menu-item img {
+            height: 80px;
+            object-fit: cover;
+        }
+        .drinks-grid .menu-item-info {
+            padding: 8px;
+        }
+        .drinks-grid .menu-item-name {
+            font-size: 0.85rem;
+        }
+        .drinks-grid .menu-item-price {
+            font-size: 0.9rem;
+        }
+        .drinks-grid .modifier-section-title {
+            font-size: 0.65rem;
+            margin-top: 6px;
+            margin-bottom: 4px;
+        }
+        .drinks-grid .modifier-chip {
+            font-size: 0.65rem;
+            padding: 2px 6px;
+        }
+        .variation-note {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>CAB Kiosk Menu</h1>
+
+    <div class="category">
+        <h2 class="category-title">Breakfast Sandwiches</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/67753-item_breakfast__loaded_breakfast_sandwich.png" alt="Loaded Breakfast Sandwich">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Loaded Breakfast Sandwich</div>
+                        <div class="menu-item-price">$3.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/85722-item_breakfast_ultimate_sandwich.png" alt="Ultimate Breakfast Sandwich">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Ultimate Breakfast Sandwich</div>
+                        <div class="menu-item-price">$3.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Soups and Salads</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/88156-item_salad_greek.png" alt="Greek Salad">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Greek Salad</div>
+                        <div class="menu-item-price">$11.99</div>
+                    </div>
+                    <div class="modifier-section-title">Default Toppings</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip default">Lettuce</span>
+                        <span class="modifier-chip default">Tomato</span>
+                        <span class="modifier-chip default">Onion</span>
+                        <span class="modifier-chip default">Black Olives</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/96223-item_salad_chicken_caesar.png" alt="Caesar Salad">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Caesar Salad</div>
+                        <div class="menu-item-price">$12.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/224421-item_soup_broccoli.png" alt="Broccoli Cheese Soup">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Broccoli Cheese Soup</div>
+                        <div class="menu-item-price">$1.60</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/244727-item_soup_clam_chowder.png" alt="Clam Chowder">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Clam Chowder</div>
+                        <div class="menu-item-price">$1.60</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Burgers and Wraps</h2>
+        <div class="legend" style="margin-top: 0; margin-bottom: 15px; padding-top: 0; border-top: none;">
+            <div class="legend-item"><span class="legend-chip default-legend"></span> Included</div>
+            <div class="legend-item"><span class="legend-chip adjustable"></span> Extra/Light available</div>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/65499-item_cheeseburger.png" alt="Cheeseburger">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Cheeseburger</div>
+                        <div class="menu-item-price">$2.40</div>
+                    </div>
+                    <div class="modifier-section-title">Default</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip default">Ketchup</span>
+                        <span class="modifier-chip default">Mustard</span>
+                        <span class="modifier-chip default">Pickles</span>
+                    </div>
+                    <div class="modifier-section-title">Veggies</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Lettuce</span>
+                        <span class="modifier-chip adjustable">Tomato</span>
+                        <span class="modifier-chip adjustable">Onion</span>
+                        <span class="modifier-chip adjustable">Mushrooms</span>
+                        <span class="modifier-chip adjustable">Banana Peppers</span>
+                        <span class="modifier-chip adjustable">Black Olives</span>
+                    </div>
+                    <div class="modifier-section-title">Sauces</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Mayo</span>
+                        <span class="modifier-chip adjustable">Special Sauce</span>
+                        <span class="modifier-chip adjustable">BBQ Sauce</span>
+                        <span class="modifier-chip adjustable">Steak Sauce</span>
+                        <span class="modifier-chip adjustable">Buffalo Sauce</span>
+                        <span class="modifier-chip adjustable">Chipotle Sauce</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/72396-item_sandwich_spicy_chicken.png" alt="Spicy Chicken Sandwich">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Spicy Chicken Sandwich</div>
+                        <div class="menu-item-price">$2.40</div>
+                    </div>
+                    <div class="modifier-section-title">Default</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip default">Ketchup</span>
+                        <span class="modifier-chip default">Mustard</span>
+                        <span class="modifier-chip default">Pickles</span>
+                    </div>
+                    <div class="modifier-section-title">Veggies</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Lettuce</span>
+                        <span class="modifier-chip adjustable">Tomato</span>
+                        <span class="modifier-chip adjustable">Onion</span>
+                        <span class="modifier-chip adjustable">Mushrooms</span>
+                        <span class="modifier-chip adjustable">Banana Peppers</span>
+                        <span class="modifier-chip adjustable">Black Olives</span>
+                    </div>
+                    <div class="modifier-section-title">Sauces</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Mayo</span>
+                        <span class="modifier-chip adjustable">Special Sauce</span>
+                        <span class="modifier-chip adjustable">BBQ Sauce</span>
+                        <span class="modifier-chip adjustable">Steak Sauce</span>
+                        <span class="modifier-chip adjustable">Buffalo Sauce</span>
+                        <span class="modifier-chip adjustable">Chipotle Sauce</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/69008-item_double_bacon_cheeseburger.png" alt="Super Deluxe Big Boy">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Super Deluxe Big Boy</div>
+                        <div class="menu-item-price">$4.89</div>
+                    </div>
+                    <div class="modifier-section-title">Default</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip default">Tomato</span>
+                        <span class="modifier-chip default">Lettuce</span>
+                        <span class="modifier-chip default">Onion</span>
+                        <span class="modifier-chip default">Pickles</span>
+                    </div>
+                    <div class="modifier-section-title">Veggies</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Mushrooms</span>
+                        <span class="modifier-chip adjustable">Banana Peppers</span>
+                        <span class="modifier-chip adjustable">Black Olives</span>
+                    </div>
+                    <div class="modifier-section-title">Sauces</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Ketchup</span>
+                        <span class="modifier-chip adjustable">Mustard</span>
+                        <span class="modifier-chip adjustable">Mayo</span>
+                        <span class="modifier-chip adjustable">Special Sauce</span>
+                        <span class="modifier-chip adjustable">BBQ Sauce</span>
+                        <span class="modifier-chip adjustable">Steak Sauce</span>
+                        <span class="modifier-chip adjustable">Buffalo Sauce</span>
+                        <span class="modifier-chip adjustable">Chipotle Sauce</span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/400030-memphis-wrap.jpeg" alt="Memphis Wrap">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Memphis Wrap</div>
+                        <div class="menu-item-price">$12.99</div>
+                    </div>
+                    <div class="modifier-section-title">Default</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip default">Lettuce</span>
+                        <span class="modifier-chip default">Tomato</span>
+                        <span class="modifier-chip default">Onion</span>
+                        <span class="modifier-chip default">Special Sauce</span>
+                    </div>
+                    <div class="modifier-section-title">Veggies</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Pickles</span>
+                        <span class="modifier-chip adjustable">Mushrooms</span>
+                        <span class="modifier-chip adjustable">Banana Peppers</span>
+                        <span class="modifier-chip adjustable">Black Olives</span>
+                    </div>
+                    <div class="modifier-section-title">Sauces</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip adjustable">Ketchup</span>
+                        <span class="modifier-chip adjustable">Mustard</span>
+                        <span class="modifier-chip adjustable">Mayo</span>
+                        <span class="modifier-chip adjustable">BBQ Sauce</span>
+                        <span class="modifier-chip adjustable">Steak Sauce</span>
+                        <span class="modifier-chip adjustable">Buffalo Sauce</span>
+                        <span class="modifier-chip adjustable">Chipotle Sauce</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Fried Chicken</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/253433-item_chicken_2pc.png" alt="2pc Chicken">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">2pc Chicken</div>
+                        <div class="menu-item-price">$3.80</div>
+                    </div>
+                    <div class="modifier-section-title">Or as Combo</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">2pc Chicken Combo<span class="price">$6.89</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/73358-item_chicken_tenders.png" alt="5 Piece Tenders">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">5 Piece Tenders</div>
+                        <div class="menu-item-price">$5.79</div>
+                    </div>
+                    <div class="modifier-section-title">Or as Combo</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">Tenders Combo<span class="price">$5.79</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/277487-item_chicken_popcorn.png" alt="Popcorn Chicken">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Classic Popcorn Chicken</div>
+                        <div class="menu-item-price">$3.99</div>
+                    </div>
+                    <div class="modifier-section-title">Or as Box</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">Popcorn Chicken Box<span class="price">$5.99</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Sides</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/270477-item_sides_tater_tots.png" alt="Tater Tots">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Tater Tots</div>
+                        <div class="menu-item-price">$2.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/205253-item_sides_cheese_fries.png" alt="Cheese Fries">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Cheese Fries</div>
+                        <div class="menu-item-price">$0.40</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/92280-item_sides_mozzarella_sticks.png" alt="Mozzarella Sticks">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">4pc Mozza Sticks</div>
+                        <div class="menu-item-price">$2.60</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/75300-item_sides_onion_rings.png" alt="Onion Rings">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Onion Rings</div>
+                        <div class="menu-item-price">$1.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Sweet Treats</h2>
+        <div class="menu-grid drinks-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/259330-item_desserts_apple_pie.png" alt="Apple Pie">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Apple Pie</div>
+                        <div class="menu-item-price">$3.50</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/209079-beverages_milkshake_vanilla.png" alt="Vanilla Shake">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Vanilla Shake</div>
+                        <div class="menu-item-price">$4.97</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/165230-beverages_milkshake_strawberry.png" alt="Red Velvet Concrete">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Red Velvet Concrete</div>
+                        <div class="menu-item-price">$3.27</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/215027-beverages_milkshake_oreo.png" alt="Oreo Shake">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Oreo Shake</div>
+                        <div class="menu-item-price">$4.97</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Coffees and Teas</h2>
+        <div class="menu-grid drinks-grid">
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/232994-beverages_coffee.png" alt="Hot Coffee">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Medium Hot Coffee</div>
+                        <div class="menu-item-price">$1.89</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/188893-beverages_hot_tea.png" alt="Hot Tea">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Hot Tea</div>
+                        <div class="menu-item-price">$2.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/183349-beverages_coffee_cold_brew.png" alt="Cold Brew">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Cold Brew</div>
+                        <div class="menu-item-price">$7.75</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/235161-beverages_latte.png" alt="Latte">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Latte</div>
+                        <div class="menu-item-price">$3.49</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/245488-beveragses_chai_tea.png" alt="Chai Tea Latte">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Chai Tea Latte</div>
+                        <div class="menu-item-price">$2.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/259713-beverages_hot_chocolate.png" alt="Hot Chocolate">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Hot Chocolate</div>
+                        <div class="menu-item-price">$2.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/198850-beverages_irish_coffee.png" alt="Irish Coffee">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Irish Coffee</div>
+                        <div class="menu-item-price">$4.49</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/210453-beverages_cappuccino.png" alt="Cappuccino">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Cappuccino</div>
+                        <div class="menu-item-price">$2.99</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/192383-beverages_mocha.png" alt="Mocha">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Mocha</div>
+                        <div class="menu-item-price">$3.49</div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhshxyq2iubz6m4az1UuAH_PyjFk_K_yZ4IM0jKAMDLZ3QnYUFSzPeLs0EZ_dZenXzweyP0F7jhucRaM77l8sNm4aUhSaxIUVF9I8PFS0jY6RkCKuBd-IFcIQwq3sc3ULRomA-aFuNu88wGJPBxsBOQVhQTw18vOUDXPERuhojM8kOw6o-6Rfbkv3P8KeHr/s3267/_MG_9829.jpeg" alt="Strawberry Green Tea Fresher">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Strawberry Green Tea Fresher</div>
+                        <div class="menu-item-price">$1.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="category">
+        <h2 class="category-title">Drinks</h2>
+        <div class="menu-grid drinks-grid">
+            <!-- Coca-Cola -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/101686-beverages_coca-cola.png" alt="Coca-Cola">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Coca-Cola</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$2</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Diet Coke -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/77730-beverages_diet_coke.png" alt="Diet Coke">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Diet Coke</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$1.50</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Sprite -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/50841-beverages_sprite.png" alt="Sprite">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Sprite</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$1.50</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Dr. Pepper -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/48799-beverages_dr_pepper.png" alt="Dr. Pepper">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Dr. Pepper</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$2</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Surge -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/57369-beverages_surge.png" alt="Surge">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Surge</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$2</span></span>
+                    </div>
+                </div>
+            </div>
+            <!-- Root Beer -->
+            <div class="menu-item">
+                <img src="https://media.xenial.com/company_5a45425878bdd62200dcce25/product-images/91842-beverages_barqs_root_beer.png" alt="Root Beer">
+                <div class="menu-item-info">
+                    <div class="menu-item-header">
+                        <div class="menu-item-name">Root Beer</div>
+                    </div>
+                    <div class="modifier-section-title">Sizes</div>
+                    <div class="modifier-list">
+                        <span class="modifier-chip">SM<span class="price">$1</span></span>
+                        <span class="modifier-chip">MD<span class="price">$1.50</span></span>
+                        <span class="modifier-chip">LG<span class="price">$2</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

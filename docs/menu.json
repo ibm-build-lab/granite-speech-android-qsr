@@ -1,0 +1,17 @@
+[
+    {
+        "item": "Cheese Burger",
+        "toppings" : ["Lettuce", "Tomato", "Chesse", "Onion", "Pickle"],
+        "price" : "$4.50"
+    },
+    {
+        "item": "Mushroom Swiss Burger",
+        "toppings" : ["Lettuce", "Tomato", "Chesse", "Onion", "Avacodo"],
+        "price" : "$4.50"
+    },
+    {
+        "item": "California Burger",
+        "toppings" : ["Ketchup", "Mustard", "Ranch", "Tomato", "Onion", "Avacodo"],
+        "price" : "$4.50"
+    }
+]

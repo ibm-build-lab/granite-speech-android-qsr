@@ -1,0 +1,138 @@
+menu_name,CAB Kiosk
+categories[8],
+  -
+    name,Breakfast Sandwiches
+    items[2]{name,product_id,price},
+      Loaded Breakfast Sandwich,32132,3.99
+      Ultimate Breakfast Sandwich,32137,3.99
+  -
+    name,Soups and Salads
+    items[4],
+      -
+        name,Greek Salad
+        product_id,33315
+        price,11.99
+        default_toppings[4],Lettuce,Tomato,Onion,Black Olives
+      -
+        name,Caesar Salad
+        product_id,33314
+        price,12.99
+      -
+        name,Broccoli Cheese Soup
+        product_id,33303
+        price,1.6
+      -
+        name,Clam Chowder
+        product_id,33304
+        price,1.6
+  -
+    name,Burgers and Wraps
+    items[4],
+      -
+        name,Cheeseburger
+        product_id,66110
+        price,2.4
+        default_modifiers[3],Ketchup,Mustard,Pickles
+        available_veggies[6],Lettuce,Tomato,Onion,Mushrooms,Banana Peppers,Black Olives
+        available_sauces[6],Mayo,Special Sauce,BBQ Sauce,Steak Sauce,Buffalo Sauce,Chipotle Sauce
+      -
+        name,Spicy Chicken Sandwich
+        product_id,2415
+        price,2.4
+        default_modifiers[3],Ketchup,Mustard,Pickles
+        available_veggies[6],Lettuce,Tomato,Onion,Mushrooms,Banana Peppers,Black Olives
+        available_sauces[6],Mayo,Special Sauce,BBQ Sauce,Steak Sauce,Buffalo Sauce,Chipotle Sauce
+      -
+        name,Super Deluxe Big Boy
+        product_id,25013
+        price,4.89
+        default_modifiers[4],Tomato,Lettuce,Onion,Pickles
+        available_veggies[3],Mushrooms,Banana Peppers,Black Olives
+        available_sauces[8],Ketchup,Mustard,Mayo,Special Sauce,BBQ Sauce,Steak Sauce,Buffalo Sauce,Chipotle Sauce
+      -
+        name,Memphis Wrap
+        product_id,44430
+        price,12.99
+        default_modifiers[4],Lettuce,Tomato,Onion,Special Sauce
+        available_veggies[4],Pickles,Mushrooms,Banana Peppers,Black Olives
+        available_sauces[7],Ketchup,Mustard,Mayo,BBQ Sauce,Steak Sauce,Buffalo Sauce,Chipotle Sauce
+    modifier_options[5],Add,No,Extra,Light,Side of
+  -
+    name,Fried Chicken
+    items[6]{name,product_id,price},
+      2pc Chicken,33008,3.8
+      2pc Chicken Combo,33009,6.89
+      5 Piece Tenders,66115,5.79
+      Tenders Combo,33002,5.79
+      Classic Popcorn Chicken,33003,3.99
+      Popcorn Chicken Box,33004,5.99
+  -
+    name,Sides
+    items[4]{name,product_id,price},
+      Tater Tots,2003,2.99
+      Cheese Fries,47230,0.4
+      4pc Mozzarella Sticks,45020,2.6
+      Onion Rings,2002,1
+  -
+    name,Sweet Treats
+    items[4]{name,product_id,price},
+      Apple Pie,60110,3.5
+      Vanilla Shake,4479,4.97
+      Red Velvet Concrete,4486,3.27
+      Oreo Shake,4483,4.97
+  -
+    name,Coffees and Teas
+    items[10]{name,product_id,price},
+      Medium Hot Coffee,3119,1.89
+      Hot Tea,96342,2.99
+      Cold Brew,85223,7.75
+      Latte,92104,3.49
+      Chai Tea Latte,96341,2.99
+      Hot Chocolate,96340,2.99
+      Irish Coffee,96325,4.49
+      Cappuccino,96335,2.99
+      Mocha,92100,3.49
+      Strawberry Green Tea Fresher,85241,1.99
+  -
+    name,Drinks
+    items[6],
+      -
+        name,Coca-Cola
+        sizes[3]{size,product_id,price},
+          SM,24004,1
+          MD,24001,1.5
+          LG,24005,2
+      -
+        name,Diet Coke
+        sizes[3]{size,product_id,price},
+          SM,24010,1.5
+          MD,24007,1.5
+          LG,24011,1.5
+      -
+        name,Sprite
+        sizes[3]{size,product_id,price},
+          SM,24016,1.5
+          MD,24013,1.5
+          LG,24017,1.5
+      -
+        name,Dr. Pepper
+        sizes[3]{size,product_id,price},
+          SM,24022,1
+          MD,24019,1.5
+          LG,24023,2
+      -
+        name,Surge
+        sizes[3]{size,product_id,price},
+          SM,24028,1
+          MD,24025,1.5
+          LG,24029,2
+      -
+        name,Root Beer
+        sizes[3]{size,product_id,price},
+          SM,24034,1
+          MD,24031,1.5
+          LG,24035,2
+all_modifiers,
+  veggies[7],Lettuce,Tomato,Onion,Pickles,Mushrooms,Banana Peppers,Black Olives
+  sauces[8],Ketchup,Mustard,Mayo,Special Sauce,BBQ Sauce,Steak Sauce,Buffalo Sauce,Chipotle Sauce
+  modifier_actions[5],Add,No,Extra,Light,Side of

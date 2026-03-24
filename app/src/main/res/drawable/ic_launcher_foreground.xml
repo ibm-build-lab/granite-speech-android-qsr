@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Chat bubble icon representing the AI chat app -->
+    <group
+        android:translateX="24"
+        android:translateY="24">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,5H10C6.13,5 3,8.13 3,12v40c0,3.87 3.13,7 7,7h7v10l10,-10h13c3.87,0 7,-3.13 7,-7V12c0,-3.87 -3.13,-7 -7,-7zM40,42H10V37h30v5zM40,32H10v-5h30v5zM40,22H10v-5h30v5z" />
+        <!-- AI sparkle/brain indicator -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M50,15l2,6l6,2l-6,2l-2,6l-2,-6l-6,-2l6,-2z"
+            android:strokeWidth="1"
+            android:strokeColor="#FFFFFF" />
+    </group>
+</vector>
